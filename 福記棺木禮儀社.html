@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>福記生命禮儀 | 專業生命禮儀服務</title>
+    
+    <!-- Bootstrap 5.3 CSS (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome Icons (CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts: Noto Serif TC (思源宋體 - 增加莊重感) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- 自定義 CSS -->
+    <style>
+        :root {
+            --warm-yellow: #F4C430;       /* 鵝黃色：溫暖、希望 */
+            --warm-yellow-dark: #d4a000;
+            --soft-white: #F9F9F7;        /* 米白色：柔和背景 */
+            --text-dark: #495057;         /* 深暖灰：取代純黑 */
+            --text-light: #6c757d;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; /* 內文用黑體易讀 */
+            color: var(--text-dark);
+            background-color: var(--soft-white);
+            padding-top: 76px;
+            padding-bottom: 60px; /* 留給手機版底部懸浮列空間 */
+        }
+
+        /* 標題專用字體：宋體 */
+        h1, h2, h3, h4, h5, h6, .navbar-brand, .serif-font {
+            font-family: 'Noto Serif TC', serif;
+        }
+
+        /* 導覽列 */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 1.5rem;
+        }
+
+        /* 鵝黃色按鈕樣式 */
+        .btn-warm {
+            background-color: var(--warm-yellow);
+            border-color: var(--warm-yellow);
+            color: #fff;
+            font-weight: 600;
+            padding: 10px 25px;
+            transition: all 0.3s ease;
+        }
+        .btn-warm:hover {
+            background-color: var(--warm-yellow-dark);
+            border-color: var(--warm-yellow-dark);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline-warm {
+            border-color: var(--warm-yellow);
+            color: var(--warm-yellow-dark);
+            font-weight: 600;
+        }
+        .btn-outline-warm:hover {
+            background-color: var(--warm-yellow);
+            color: #fff;
+        }
+
+        /* 主視覺區塊 */
+        .hero-section {
+            /* 這裡使用意境圖，避免放靈堂照片 */
+            background: linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.5)), 
+                        url('https://images.unsplash.com/photo-1518156677180-95a2893f3e9f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+        }
+
+        /* 服務卡片 */
+        .service-card {
+            background: #fff;
+            border: none;
+            border-top: 5px solid var(--warm-yellow); /* 頂部黃色線條 */
+            transition: transform 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+
+        /* 全天候關懷專區 (Banner) */
+        .care-banner {
+            background-color: #fff;
+            border-left: 8px solid var(--warm-yellow);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* 手機版底部懸浮功能列 (Sticky Bottom) */
+        .mobile-sticky-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #fff;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 1050;
+            display: flex;
+        }
+        .mobile-sticky-btn {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .btn-call { background-color: var(--warm-yellow); color: #fff; }
+        .btn-line { background-color: #06c755; color: #fff; }
+
+        /* 電腦版隱藏底部懸浮列 */
+        @media (min-width: 768px) {
+            .mobile-sticky-bar { display: none; }
+            body { padding-bottom: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. 導覽列 -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand text-dark" href="#">
+                <i class="fas fa-lotus text-warning me-2"></i>福記生命禮儀
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link px-3" href="#about">關於福記</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#services">禮儀服務</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#process">服務流程</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#faq">禮儀須知</a></li>
+                    <!-- 電腦版顯示的電話按鈕 -->
+                    <li class="nav-item ms-lg-3 d-none d-lg-block">
+                        <a href="tel:0800000123" class="btn btn-warm rounded-pill">
+                            <i class="fas fa-phone me-2"></i>全天候關懷專線
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. 主視覺 (Hero Section) -->
+    <section class="hero-section text-center text-lg-start">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h5 class="text-warning fw-bold mb-3 ls-2">
+                        <i class="fas fa-hands-holding-heart me-2"></i>用溫度，送別摯愛
+                    </h5>
+                    <h1 class="display-3 fw-bold mb-4 lh-base text-dark serif-font">
+                        告別生命最後一哩路<br>讓愛 永恆延續
+                    </h1>
+                    <p class="lead text-secondary mb-5">
+                        我們理解此刻的您，既慌亂又悲傷。<br>
+                        請放心交給我們，以莊嚴、尊重的禮儀，為親人畫下圓滿句點。
+                    </p>
+                    <div class="d-flex gap-3 justify-content-center justify-content-lg-start">
+                        <a href="#care-line" class="btn btn-warm btn-lg rounded-1 px-5 shadow-sm">
+                            臨終諮詢協助
+                        </a>
+                        <a href="#process" class="btn btn-outline-dark btn-lg rounded-1 px-5">
+                            了解服務流程
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 全天候關懷專線 (強調區塊) -->
+    <section id="care-line" class="py-5 bg-light">
+        <div class="container">
+            <div class="care-banner p-4 p-lg-5 rounded bg-white">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <h2 class="serif-font fw-bold mb-3">當無常來臨，我們隨側在候</h2>
+                        <p class="text-secondary mb-4 mb-lg-0 lead">
+                            無論是醫院臨終諮詢、接體安置，或是禮俗疑問。<br>
+                            我們的禮儀師 24 小時待命，一通電話，即刻前往協助。
+                        </p>
+                    </div>
+                    <div class="col-lg-4 text-center">
+                        <div class="d-grid gap-3">
+                            <a href="tel:0910-935117" class="btn btn-warm btn-lg py-3 rounded-pill shadow-sm">
+                                <i class="fas fa-phone-alt me-2"></i> 0910-935117 (關懷專線)
+                            </a>
+                            <a href="https://line.me/ti/p/~newfindqqq" class="btn btn-outline-success btn-lg py-2 rounded-pill">
+    <i class="fab fa-line me-2"></i> LINE 線上諮詢
+</a>
+                            </a>
+                            <small class="text-muted mt-2">
+                                <i class="fas fa-clock me-1 text-warning"></i> 全年無休，專人親自接聽
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 禮儀服務項目 -->
+    <section id="services" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="serif-font fw-bold">多元禮儀服務</h2>
+                <div class="bg-warning mx-auto mt-3" style="width: 60px; height: 3px;"></div>
+                <p class="text-secondary mt-3">尊重信仰差異，提供客製化的告別儀式</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- 中式傳統 -->
+                <div class="col-md-4">
+                    <div class="card service-card h-100 p-4 text-center">
+                        <div class="mb-3 text-warning display-4">
+                            <i class="fas fa-praying-hands"></i>
+                        </div>
+                        <h4 class="serif-font fw-bold mb-3">中式傳統禮儀</h4>
+                        <p class="text-muted">
+                            佛教、道教儀式。包含豎靈、做七佛事、功德法會。以莊嚴經聲，引導亡者前往西方極樂世界。
+                        </p>
+                        <a href="#" class="text-decoration-none text-warning fw-bold mt-auto">了解方案 ></a>
+                    </div>
+                </div>
+                <!-- 西式追思 -->
+                <div class="col-md-4">
+                    <div class="card service-card h-100 p-4 text-center">
+                        <div class="mb-3 text-warning display-4">
+                            <i class="fas fa-cross"></i>
+                        </div>
+                        <h4 class="serif-font fw-bold mb-3">西式追思禮儀</h4>
+                        <p class="text-muted">
+                            基督教、天主教儀式。以詩歌、禱告、證道為主。強調平安與喜樂，在主的懷抱中安息。
+                        </p>
+                        <a href="#" class="text-decoration-none text-warning fw-bold mt-auto">了解方案 ></a>
+                    </div>
+                </div>
+                <!-- 環保自然葬 -->
+                <div class="col-md-4">
+                    <div class="card service-card h-100 p-4 text-center">
+                        <div class="mb-3 text-warning display-4">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h4 class="serif-font fw-bold mb-3">環保自然葬</h4>
+                        <p class="text-muted">
+                            樹葬、花葬、海葬。回歸自然，讓生命化作春泥，精神永存。適合崇尚簡約、環保的現代觀念。
+                        </p>
+                        <a href="#" class="text-decoration-none text-warning fw-bold mt-auto">了解方案 ></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 服務流程 (Timeline) -->
+    <section id="process" class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="serif-font fw-bold">治喪流程說明</h2>
+                <p class="text-muted">公開透明的步驟，讓您在慌亂中有所依歸</p>
+            </div>
+
+            <!-- 簡單的時間軸設計 -->
+            <div class="row text-center position-relative">
+                <!-- 連接線 (僅在大螢幕顯示) -->
+                <div class="d-none d-lg-block position-absolute top-50 start-0 w-100 translate-middle-y" style="height: 2px; background: #eee; z-index: 0;"></div>
+
+                <!-- 步驟 1 -->
+                <div class="col-lg-3 col-6 mb-4 position-relative" style="z-index: 1;">
+                    <div class="bg-white p-3 d-inline-block">
+                        <div class="rounded-circle bg-warning text-white d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 60px; height: 60px; font-size: 1.2rem; font-weight: bold;">1</div>
+                        <h5 class="serif-font fw-bold">臨終諮詢</h5>
+                        <p class="small text-muted">24H 專線接聽<br>安排接體車輛</p>
+                    </div>
+                </div>
+                <!-- 步驟 2 -->
+                <div class="col-lg-3 col-6 mb-4 position-relative" style="z-index: 1;">
+                    <div class="bg-white p-3 d-inline-block">
+                        <div class="rounded-circle bg-light text-muted border d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 60px; height: 60px; font-size: 1.2rem; font-weight: bold;">2</div>
+                        <h5 class="serif-font fw-bold">豎靈/協調</h5>
+                        <p class="small text-muted">安靈誦經<br>治喪流程規劃</p>
+                    </div>
+                </div>
+                <!-- 步驟 3 -->
+                <div class="col-lg-3 col-6 mb-4 position-relative" style="z-index: 1;">
+                    <div class="bg-white p-3 d-inline-block">
+                        <div class="rounded-circle bg-light text-muted border d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 60px; height: 60px; font-size: 1.2rem; font-weight: bold;">3</div>
+                        <h5 class="serif-font fw-bold">告別奠禮</h5>
+                        <p class="small text-muted">禮廳佈置<br>家祭/公祭儀式</p>
+                    </div>
+                </div>
+                <!-- 步驟 4 -->
+                <div class="col-lg-3 col-6 mb-4 position-relative" style="z-index: 1;">
+                    <div class="bg-white p-3 d-inline-block">
+                        <div class="rounded-circle bg-light text-muted border d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 60px; height: 60px; font-size: 1.2rem; font-weight: bold;">4</div>
+                        <h5 class="serif-font fw-bold">晉塔/圓滿</h5>
+                                                <p class="small text-muted">火化進塔<br>後續百日關懷</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 常見問答 (FAQ) -->
+    <section id="faq" class="py-5 bg-light">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="text-center mb-5">
+                        <h2 class="serif-font fw-bold">常見禮儀須知</h2>
+                    </div>
+                    <div class="accordion accordion-flush" id="accordionFAQ">
+                        <div class="accordion-item mb-3 rounded shadow-sm border-0">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#q1">
+                                    Q1: 醫生宣告親人臨終，當下我該準備什麼？
+                                </button>
+                            </h2>
+                            <div id="q1" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                                <div class="accordion-body text-secondary">
+                                    請先不要慌張。首先請準備親人的「身分證」以及一套乾淨的「衣服/鞋襪」。接著撥打我們的 24 小時關懷專線，我們將立即派遣禮儀師與接體車輛前往醫院或家中，協助辦理出院與後續安置手續。
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item mb-3 rounded shadow-sm border-0">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#q2">
+                                    Q2: 禮儀服務費用是否透明？會不會有額外加價？
+                                </button>
+                            </h2>
+                            <div id="q2" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                                <div class="accordion-body text-secondary">
+                                    福記生命禮儀堅持「契約公開、價格透明」。禮儀師會針對您的需求列出詳細報價單，所有品項皆會清楚說明。若無家屬主動追加項目，絕不事後加價。
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item mb-3 rounded shadow-sm border-0">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#q3">
+                                    Q3: 我們不懂禮俗禁忌，禮儀師會引導嗎？
+                                </button>
+                            </h2>
+                            <div id="q3" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+                                <div class="accordion-body text-secondary">
+                                    會的。從豎靈開始，我們的禮儀師將全程陪伴。包含拜飯的時間、祭拜的方式、孝服的穿著等，都會有專人引導家屬，確保儀式圓滿且不失禮數。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. 頁尾 -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h4 class="serif-font mb-3 text-warning">福記生命禮儀</h4>
+                    <p class="text-secondary small">
+                        秉持著「視逝如親」的態度，用心服務每一個家庭。<br>
+                        讓生命的告別，充滿尊嚴與溫暖。
+                    </p>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="serif-font mb-3">服務據點</h5>
+                    <ul class="list-unstyled text-secondary small">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> 宜蘭縣羅東鎮中山路三段59號                  
+                    </ul>                
+                    <div class="col-lg-4">
+                    <h5 class="serif-font mb-3">聯絡資訊</h5>
+                    <ul class="list-unstyled text-secondary small">
+                        <li class="mb-2 text-white"><i class="fas fa-phone-alt me-2 text-warning"></i> 0910-935117 (24H)</li>
+                        <li class="mb-2"><i class="fab fa-line me-2 text-success"></i> LINE ID: @newfindqqq</li>
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i> service@life.com.tw</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <div class="text-center text-secondary small">
+                &copy; 2024 福記生命禮儀有限公司. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- 手機版底部懸浮功能列 (Mobile Sticky Bar) -->
+    <div class="mobile-sticky-bar">
+        <a href="tel:0800000123" class="mobile-sticky-btn btn-call">
+            <i class="fas fa-phone-alt me-2"></i>全天候關懷專線
+        </a>
+        <a href="https://line.me/ti/p/~newfindqqq" class="mobile-sticky-btn btn-line">
+    <i class="fab fa-line me-2"></i>LINE 諮詢
+</a>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
